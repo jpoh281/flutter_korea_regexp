@@ -100,7 +100,7 @@ getRegExp(String search, RegExpOptions options) {
   if (glue != '') {
     pattern = pattern
         .replaceAll(RegExp(fuzzy), '.*')
-        .replaceAll(RegExp(ignoreSpace), '\s*');
+        .replaceAll(RegExp(ignoreSpace), r'\s*');
   }
   return RegExp(pattern, caseSensitive: !options.ignoreCase);
 }

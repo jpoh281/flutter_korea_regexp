@@ -88,7 +88,9 @@ void main(){
       'ignoreSpace: true',
       ()  {
             expect(getRegExp('한글날', RegExpOptions(ignoreSpace: true)),
-                RegExp('한\s*글\s*(날|나[라-맇])'));
+                RegExp(r'한\s*글\s*(날|나[라-맇])'));
+            expect(getRegExp('한글날', RegExpOptions(ignoreSpace: true)).hasMatch('한 글 날'), isTrue);
+            expect(getRegExp('한글날', RegExpOptions(ignoreSpace: false)).hasMatch('한 글 날'), isFalse);
           });
 
   test(
