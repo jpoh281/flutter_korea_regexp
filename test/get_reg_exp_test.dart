@@ -5,15 +5,34 @@ void main(){
   for (var e in [
     ['대한민ㄱ', '대한민[ㄱ가-깋]'],
     ['대한민구', '대한민[구-귛]'],
-    ['대한민국', '대한민(국|구[가-깋])'],
+    ['대한민국', '대한민([국굯]|구[가-깋])'],
     ['온라이', '온라[이-잏]'],
     ['깎', '(깎|까[까-낗]|깍[가-깋])'],
     ['뷁', '(뷁|뷀[가-깋])'],
+    ['업', '([업없]|어[바-빟])'],
+    ['안', '([안앉않]|아[나-닣])'],
+    ['없', '(없|업[사-싷])'],
+    ['잇', '(잇|이[사-싷])'],
     ['korea', 'korea'],
   ]) {
     test('getRegExp ${e[0]} → ${e[1]}',
         () => {expect(getRegExp(e[0], RegExpOptions()), RegExp(e[1]))});
   }
+
+  test('겹받침을 입력하는 중에도 일치', () {
+    for (var e in [
+      ['넉', '넋'],
+      ['안', '앉다'],
+      ['안', '않다'],
+      ['일', '읽다'],
+      ['일', '잃다'],
+      ['이가 업', '이가 없으면 잇몸으로'],
+    ]) {
+      expect(getRegExp(e[0], RegExpOptions()).hasMatch(e[1]), isTrue,
+          reason: '${e[0]} → ${e[1]}');
+    }
+    expect(getRegExp('없', RegExpOptions()).hasMatch('업다'), isFalse);
+  });
 
   test(
       'initialSearch: false (default)',
@@ -81,14 +100,14 @@ void main(){
             expect(getRegExp('한글날', RegExpOptions(ignoreSpace: false)),
                 getRegExp('한글날', RegExpOptions(ignoreSpace: false)));
             expect(getRegExp('한글날', RegExpOptions(ignoreSpace: false)),
-                RegExp('한글(날|나[라-맇])'));
+                RegExp('한글([날낡낢낣낤낥낦낧]|나[라-맇])'));
           });
 
   test(
       'ignoreSpace: true',
       ()  {
             expect(getRegExp('한글날', RegExpOptions(ignoreSpace: true)),
-                RegExp('한\s*글\s*(날|나[라-맇])'));
+                RegExp('한\s*글\s*([날낡낢낣낤낥낦낧]|나[라-맇])'));
           });
 
   test(
@@ -127,11 +146,11 @@ void main(){
       });
 
   test('nonCaptureGroup: false (default)', () {
-    expect(getRegExp('한글날', RegExpOptions(nonCaptureGroup: false)), RegExp('한글(날|나[라-맇])'));
+    expect(getRegExp('한글날', RegExpOptions(nonCaptureGroup: false)), RegExp('한글([날낡낢낣낤낥낦낧]|나[라-맇])'));
   });
 
   test('nonCaptureGroup: true', () {
-    expect(getRegExp('한글날', RegExpOptions(nonCaptureGroup: true)), RegExp('한글(?:날|나[라-맇])'));
+    expect(getRegExp('한글날', RegExpOptions(nonCaptureGroup: true)), RegExp('한글(?:[날낡낢낣낤낥낦낧]|나[라-맇])'));
   });
 
   test('emptyMatchAll: false (default)', () {
