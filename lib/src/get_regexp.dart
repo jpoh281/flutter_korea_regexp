@@ -40,7 +40,16 @@ getRegExp(String search, RegExpOptions options) {
     List<String> patterns = [];
     // 종성으로 끝나는 경우 ( 받침이 있는 경우)
     if (phonemes.finale != '') {
-      patterns.add(lastChar);
+      // 자음을 더해 겹받침이 될 수 있는 경우 (업 -> 없)
+      var compounds = finaleMixed.keys
+          .where((finale) =>
+              !initials.contains(finale) &&
+              finaleMixed[finale]![0] == phonemes.finale)
+          .map((finale) => String.fromCharCode(baseCode +
+              phonemes.medialOffset * finales.length +
+              finales.indexOf(finale)))
+          .join();
+      patterns.add(compounds.isEmpty ? lastChar : '[$lastChar$compounds]');
 
       // 종성이 초성으로 사용 가능한 경우
       if (initials.contains(phonemes.finale)) {
